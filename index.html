@@ -1,4 +1,4 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -9,41 +9,114 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.development.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style type="text/css">
-    hr { border: 0; height: 0; border-top: 1px solid rgba(0,0,0,0.1); border-bottom: 1px solid rgba(255,255,255,0.3); }
-    img { border-radius: 5%; }
-    a { color: #1772d0; text-decoration: none; }
-    a:focus, a:hover { color: #f09228; text-decoration: none; }
-    body, td, th, tr, p, a { font-family: 'Lato', Verdana, Helvetica, sans-serif; font-size: 14px }
-    strong { font-family: 'Lato', Verdana, Helvetica, sans-serif; font-size: 14px; }
-    heading { font-family: 'Lato', Verdana, Helvetica, sans-serif; font-size: 30px; }
-    papertitle { font-family: 'Lato', Verdana, Helvetica, sans-serif; font-size: 14px; font-weight: 700; }
-    name { font-family: 'Lato', Verdana, Helvetica, sans-serif; font-size: 30px; }
-    datetime { color: inherit; display: inline; font-family: inherit; letter-spacing: 0; -webkit-text-stroke: 0; text-shadow: none; font-weight: normal; }
-    .zero { width: 160px; height: 80px; position: relative; }
-    .one { width: 160px; height: 160px; position: relative; }
-    .two { width: 160px; height: 160px; position: absolute; transition: opacity .2s ease-in-out; -moz-transition: opacity .2s ease-in-out; -webkit-transition: opacity .2s ease-in-out; }
-    .fade { transition: opacity .2s ease-in-out; -moz-transition: opacity .2s ease-in-out; -webkit-transition: opacity .2s ease-in-out; }
-    mid { font-size: 40px; position:relative; top:2px; }
-    span.highlight { background-color: #ffffd0; }
-    #summary:hover + #detail, #detail:hover { display: block; }
-    #detail { display: none; }
+    /* ---------- tokens ---------- */
+    :root {
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --bg: #ffffff;
+      --fg: #1c1c1e;
+      --fg-muted: #66666d;
+      --fg-faint: #8a8a92;
+      --rule: rgba(0,0,0,0.10);
+      --surface: #f6f6f8;
+      --link: #1772d0;
+      --link-hover: #f09228;
+      color-scheme: light dark;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #17171b;
+        --fg: #e9e9ec;
+        --fg-muted: #a2a2aa;
+        --fg-faint: #8b8b94;
+        --rule: rgba(255,255,255,0.13);
+        --surface: #212127;
+        --link: #6faae9;
+        --link-hover: #f0a95c;
+      }
+    }
+
+    /* ---------- base ---------- */
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; padding: 0 18px;
+      background: var(--bg); color: var(--fg);
+      -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+    }
+    body, td, th, tr, p, a, strong { font-family: var(--sans); font-size: 15px; line-height: 1.65; }
+    p { margin: 0 0 14px; }
+    strong { font-weight: 600; }
+    b { font-weight: 600; }
+    a { color: var(--link); text-decoration: none; transition: color .15s ease; }
+    a:focus, a:hover { color: var(--link-hover); }
+    hr { border: 0; border-top: 1px solid var(--rule); margin: 30px 0 20px; }
+    img { border-radius: 10px; }
+    /* legacy <font color> hints must follow the theme, not a hard-coded grey */
+    font[color] { color: var(--fg-muted); }
+
+    /* ---------- headings ---------- */
+    name { font-family: var(--sans); font-size: 34px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+    h1 {
+      font-family: var(--sans); font-size: 12px; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--fg-muted); margin: 0 0 12px;
+    }
+    papertitle { font-family: var(--sans); font-size: 15px; font-weight: 600; letter-spacing: -0.005em; line-height: 1.45; }
+
+    /* ---------- date column (Updates / Awards / Teaching) ---------- */
+    datetime {
+      color: var(--fg-faint); display: inline; font-family: inherit;
+      font-size: 13.5px; font-variant-numeric: tabular-nums; white-space: nowrap;
+      letter-spacing: 0; -webkit-text-stroke: 0; text-shadow: none; font-weight: 400;
+    }
+
+    /* ---------- teaser videos ---------- */
+    .teaser {
+      width: 320px; aspect-ratio: 12.47 / 7; object-fit: cover;
+      display: block; border-radius: 8px;
+      background: var(--surface); border: 1px solid var(--rule);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .paperlist tr:hover .teaser { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,.12); }
+    @media (max-width: 640px) { .teaser { width: 100%; } }
+    /* Extra spacing between teaser video and text column */
+    .paperlist td:first-child { padding-right: 28px; }
+
+    /* ---------- one-line summary revealed on hover ---------- */
+    .summary:hover + .detail, .detail:hover { display: block; }
+    .detail { display: none; color: var(--fg-muted); font-size: 14px; }
+
+    /* ---------- "More updates" disclosure ---------- */
+    details summary { cursor: pointer; color: var(--link); font-size: 14px; padding: 2px 0; list-style: none; }
+    details summary:hover { color: var(--link-hover); }
     details summary > * { display: inline; }
     summary a * { pointer-events: none; }
-    details summary::-webkit-details-marker { display:none; }
+    details summary::-webkit-details-marker { display: none; }
+
+    /* ---------- scrambled email ---------- */
     @font-face { font-family: 'GameBoy'; src: url('fonts/Early-GameBoy.ttf') format('truetype'); font-weight: normal; font-style: normal; }
     .gameboy-font { font-family: 'GameBoy', monospace; letter-spacing: 2px; font-weight: 100; -webkit-text-stroke: 0.5px; transition: all 0.5s ease; }
     .gameboy-classic { color: #0f380f; text-shadow: 1px 1px #8bac0f; }
     .gameboy-color { background: linear-gradient(45deg, #990000, #994000, #998100, #006400, #000099, #1a0033, #3a006b); -webkit-background-clip: text; background-clip: text; color: transparent; animation: rainbow 3s ease infinite; text-shadow: none; }
     @keyframes rainbow { 0% { filter: hue-rotate(0deg); } 100% { filter: hue-rotate(360deg); } }
-    .tiny-text { font-size: 8px; }
-    /* teaser video styling */
-  .teaser { width: 320px; aspect-ratio: 12.47 / 7; object-fit: cover; border-radius: 6px; }
-  @media (max-width: 640px) { .teaser { width: 100%; } }
-    /* Extra spacing between teaser video and text column */
-  .paperlist td:first-child { padding-right: 28px; }
-</style>
-  <link rel="icon" href="misc/s_favicon.png">
+    @media (prefers-color-scheme: dark) {
+      .gameboy-classic { color: #9bbc0f; text-shadow: 1px 1px #0f380f; }
+    }
+    /* ---------- intro block ---------- */
+    .intro { text-align: left; max-width: 62ch; }
+    #root { margin: 2px 0 22px; }
+    .tiny-text { font-size: 10px; margin-top: 4px; }
+
+    /* ---------- disclosure affordance ---------- */
+    details summary em, details summary b { font-style: normal; font-weight: 500; }
+    details summary::marker { content: ''; }
+    details summary::before { content: '▸ '; color: var(--fg-faint); }
+    details[open] summary::before { content: '▾ '; }
+  </style>
+  <link rel="icon" href="misc/s_favicon_64.png">
   <title>Sangjun Noh</title>
 </head>
 <body>
@@ -88,13 +161,13 @@
 
 
 
-              <p style="text-align:justify">
+              <p class="intro">
                 I'm a Ph.D. candidate in the <a href="https://ewww.gist.ac.kr/kr/main.html" target="_blank">Gwangju Institute of Science and Technology (GIST)</a>, 
                 working in the <a href="https://sites.google.com/view/gistailab" target="_blank">GIST AILab</a> 
                 under the supervision of <a href="https://scholar.google.com/citations?user=QVihy5MAAAAJ&hl=ko" target="_blank">Prof. Kyoobin Lee</a>.
               </p>
 
-              <p style="text-align:justify">
+              <p class="intro">
                 During my Ph.D., I have been primarily focused on generating large-scale datasets in physical simulators 
                 to advance robotic <b>perception</b> (e.g., unseen object understanding) and <b>manipulation</b> (e.g., grasping and placing). 
                 Recently, my research has expanded toward adapting <b>Vision Foundation Models (VFMs)</b> for robotics, 
@@ -102,7 +175,7 @@
                 Ultimately, my goal is to enable robots to perform <b>human-like manipulation</b> in the real world.
               </p>
 
-              <p style="text-align:justify">
+              <p class="intro">
                 I genuinely enjoy discussing ideas and collaborating on exciting research. 
                 If you're interested in robotic perception, policy learning, or VLA, 
                 please feel free to reach out !! I’d love to connect! &#128522;
@@ -124,7 +197,7 @@
               </p>
             </td>
             <td style="padding:2.5%;width:30%;max-width:30%">
-              <img style="width:100%;max-width:100%;object-fit: cover; border-radius: 10%;" alt="profile photo" src="misc/sangjun-headshot.jpg">
+              <img style="width:100%;max-width:100%;object-fit: cover; border-radius: 12px;" alt="profile photo" src="misc/sangjun-headshot.jpg">
             </td>
           </tr>
         </tbody></table>
@@ -133,7 +206,7 @@
     const table = document.querySelector('#updates-table tbody');
     if (!table) return;
     const rows = Array.from(table.querySelectorAll('tr'));
-    const KEEP = 4;
+    const KEEP = 7;
     if (rows.length > KEEP) {
       const details = document.createElement('details');
       const summary = document.createElement('summary');
@@ -166,6 +239,18 @@
             <col span="1" style="width: 85%;">
           </colgroup>
           <tbody>
+            <tr>
+              <td><datetime>[Apr '26]&nbsp;</datetime></td>
+              <td>Successfully <b>defended Ph.D. thesis</b> at GIST: <i>"Scaling Up Robotic Manipulation via Foundation Priors and Large-Scale Synthetic Data"</i>.</td>
+            </tr>
+            <tr>
+              <td><datetime>[Jan '26]&nbsp;</datetime></td>
+              <td>Our work <b>ManipForce</b> was accepted to <i>ICRA 2026</i>!!</td>
+            </tr>
+            <tr>
+              <td><datetime>[Jan '26]&nbsp;</datetime></td>
+              <td>Our work <b>BiGraspFormer</b> was accepted to <i>ICRA 2026</i>!!</td>
+            </tr>
             <tr>
               <td><datetime>[Jun '25]&nbsp;</datetime></td>
               <td>Our work <b>GraspClutter6D</b> was accepted to <i>IEEE RA-L 2025</i>!!</td>
@@ -204,7 +289,7 @@
             </tr>
             <tr>
               <td><datetime>[Aug '19]&nbsp;</datetime></td>
-              <td>Graduated from <b>Dankook University</b> (B.S. in Electronic Engineering).</td>
+              <td>Graduated from <b>Dankook University</b> (B.S. in Mechanical Engineering).</td>
             </tr>
           </tbody>
         </table>
@@ -223,13 +308,15 @@
           <!-- 1) 3D Flow Diffusion Policy -->
           <tr>
             <td width="25%" align="center">
-              <video class="teaser" playsinline autoplay muted loop>
+              <video class="teaser" playsinline muted loop preload="none" poster="publications/3dfdp/video/poster.jpg">
               <source src='publications/3dfdp/video/teaser.mp4' type='video/mp4'>
             </video>
             </td>
             <td valign="center" width="70%">
-              <div id="summary">
+              <div class="summary">
                 <papertitle>3D Flow Diffusion Policy: Visuomotor Policy Learning via Generating Flow in 3D Space</papertitle>
+                <div style="height:5px;font-size:1px;">&nbsp;</div>
+                <b><u>Sangjun Noh</u></b>, Dongwoo Nam, Kangmin Kim, Geonhyup Lee, Yeonguk Yu, Raeyoung Kang, and Kyoobin Lee
                 <div style="height:5px;font-size:1px;">&nbsp;</div>
                 <font color=#696969><em>arXiv, 2025</em></font>
                 <div style="height:5px;font-size:1px;">&nbsp;</div>
@@ -237,61 +324,65 @@
                 <a href="https://sites.google.com/view/3dfdp/home" target="_blank">website</a>
                 <div style="height:15px;font-size:1px;">&nbsp;</div>
               </div>
-              <div id="detail">Propose policy learning via generating scene flow in 3D space.</div>
+              <div class="detail">Propose policy learning via generating scene flow in 3D space.</div>
             </td>
           </tr>
 
           <!-- 2) ManipForce -->
           <tr>
             <td width="25%" align="center">
-              <video class="teaser" playsinline autoplay muted loop>
+              <video class="teaser" playsinline muted loop preload="none" poster="publications/manipforce/video/poster.jpg">
               <source src='publications/manipforce/video/teaser.mp4' type='video/mp4'>
             </video>
             </td>
             <td valign="center" width="70%">
-              <div id="summary">
+              <div class="summary">
                 <papertitle>ManipForce: Force-Guided Policy Learning with Frequency-Aware Representation for Contact-Rich Manipulation</papertitle>
                 <div style="height:5px;font-size:1px;">&nbsp;</div>
-                <font color=#696969><em>arXiv, 2025</em></font>
+                Geonhyup Lee, Youngjin Lee, Kangmin Kim, Seongju Lee, <u>Sangjun Noh</u>, Seunghyeok Back, and Kyoobin Lee
+                <div style="height:5px;font-size:1px;">&nbsp;</div>
+                <font color=#696969><em>IEEE International Conference on Robotics and Automation (ICRA)</em>, 2026</font>
                 <div style="height:5px;font-size:1px;">&nbsp;</div>
                 <a href="publications/manipforce/paper.pdf" target="_blank">paper</a> /
                 <a href="https://sites.google.com/view/manipforce/%ED%99%88" target="_blank">website</a>
                 <div style="height:15px;font-size:1px;">&nbsp;</div>
               </div>
-              <div id="detail">Propose vision & FT UMI for learning contact-rich manipulation</div>
+              <div class="detail">Propose vision & FT UMI for learning contact-rich manipulation</div>
             </td>
           </tr>
 
           <!-- 3) BiGraspFormer -->
           <tr>
             <td width="25%" align="center">
-              <video class="teaser" playsinline autoplay muted loop>
+              <video class="teaser" playsinline muted loop preload="none" poster="publications/bigraspformer/video/poster.jpg">
               <source src='publications/bigraspformer/video/teaser.mp4' type='video/mp4'>
             </video>
             </td>
             <td valign="center" width="70%">
-              <div id="summary">
+              <div class="summary">
                 <papertitle>BiGraspFormer: End-to-End Bimanual Grasp Transformer</papertitle>
                 <div style="height:5px;font-size:1px;">&nbsp;</div>
-                <font color=#696969><em>arXiv, 2025</em></font>
+                Kangmin Kim, Seunghyeok Back, Geonhyup Lee, Sangbeom Lee, <u>Sangjun Noh</u>, and Kyoobin Lee
+                <div style="height:5px;font-size:1px;">&nbsp;</div>
+                <font color=#696969><em>IEEE International Conference on Robotics and Automation (ICRA)</em>, 2026</font>
                 <div style="height:5px;font-size:1px;">&nbsp;</div>
                 <a href="publications/bigraspformer/paper.pdf" target="_blank">paper</a> /
                 <a href="https://sites.google.com/view/bigraspformer" target="_blank">website</a>
                 <div style="height:15px;font-size:1px;">&nbsp;</div>
               </div>
-              <div id="detail">Propose a transformer for bimanual grasping.</div>
+              <div class="detail">Propose a transformer for bimanual grasping.</div>
             </td>
           </tr>
 
           <!-- 4) GraspClutter6D (RA-L) -->
           <tr>
             <td width="25%" align="center">
-              <video class="teaser" playsinline autoplay muted loop>
+              <video class="teaser" playsinline muted loop preload="none" poster="publications/graspclutter6d/video/poster.jpg">
               <source src='publications/graspclutter6d/video/teaser.mp4' type='video/mp4'>
             </video>
             </td>
             <td valign="center" width="70%">
-              <div id="summary">
+              <div class="summary">
                 <papertitle>GraspClutter6D: A Large-Scale Dataset for Robotic Grasping and Perception in Clutter</papertitle>
                 <div style="height:5px;font-size:1px;">&nbsp;</div>
                 Seunghyeok Back, Joosoon Lee, Kangmin Kim, Heeseon Rho, Geonhyup Lee, Raeyoung Kang, Sangbeom Lee, <u>Sangjun Noh</u>, Youngjun Lee, Taeyeop Lee, and Kyoobin Lee
@@ -303,22 +394,22 @@
                 <a href="https://github.com/SeungBack/graspclutter6dAPI" target="_blank">code</a>
                 <div style="height:15px;font-size:1px;">&nbsp;</div>
               </div>
-              <div id="detail">Large-scale perception & 6d grasping benchmark in cluttered scenes.</div>
+              <div class="detail">Large-scale perception & 6d grasping benchmark in cluttered scenes.</div>
             </td>
           </tr>
 
           <!-- 5) GraspSAM (ICRA 2025) -->
           <tr>
             <td width="25%" align="center">
-              <video class="teaser" playsinline autoplay muted loop>
+              <video class="teaser" playsinline muted loop preload="none" poster="publications/graspsam/video/poster.jpg">
               <source src='publications/graspsam/video/teaser.mp4' type='video/mp4'>
             </video>
             </td>
             <td valign="center" width="70%">
-              <div id="summary">
+              <div class="summary">
                 <papertitle>GraspSAM: When Segment Anything Model meets Grasp Detection</papertitle>
                 <div style="height:5px;font-size:1px;">&nbsp;</div>
-                <u>Sangjun Noh</u>, Jongwon Kim, Dongwoo Nam, Seunghyeok Back, Raeyoung Kang, and Kyoobin Lee
+                <b><u>Sangjun Noh</u></b>, Jongwon Kim, Dongwoo Nam, Seunghyeok Back, Raeyoung Kang, and Kyoobin Lee
                 <div style="height:5px;font-size:1px;">&nbsp;</div>
                 <font color=#696969><em>IEEE International Conference on Robotics and Automation (ICRA)</em>, 2025</font>
                 <div style="height:5px;font-size:1px;">&nbsp;</div>
@@ -327,19 +418,19 @@
                 <a href="https://github.com/gist-ailab/GraspSAM" target="_blank">code</a>
                 <div style="height:15px;font-size:1px;">&nbsp;</div>
               </div>
-              <div id="detail">Extend SAM to the grasp detection.</div>
+              <div class="detail">Extend SAM to the grasp detection.</div>
             </td>
           </tr>
 
           <!-- 6) CVPR 2024 TTA -->
           <tr>
             <td width="25%" align="center">
-              <video class="teaser" playsinline autoplay muted loop>
+              <video class="teaser" playsinline muted loop preload="none" poster="publications/tta-cvpr24/video/poster.jpg">
               <source src='publications/tta-cvpr24/video/teaser.mp4' type='video/mp4'>
             </video>
             </td>
             <td valign="center" width="70%">
-              <div id="summary">
+              <div class="summary">
                 <papertitle>Domain-Specific Block Selection and Paired-View Pseudo-Labeling for Online Test-Time Adaptation</papertitle>
                 <div style="height:5px;font-size:1px;">&nbsp;</div>
                 Yeonguk Yu, Sungho Shin, Seunghyeok Back, Minhwan Ko, <u>Sangjun Noh</u>, and Kyoobin Lee
@@ -350,22 +441,22 @@
                 <a href="https://github.com/gist-ailab/domain-specific-block-selection-and-paired-view-pseudo-labeling-for-online-TTA" target="_blank">code</a>
                 <div style="height:15px;font-size:1px;">&nbsp;</div>
               </div>
-              <div id="detail">Online TTA with block selection + paired-view pseudo labels.</div>
+              <div class="detail">Online TTA with block selection + paired-view pseudo labels.</div>
             </td>
           </tr>
 
           <!-- 7) RA-L Learning to Place Unseen Objects -->
           <tr>
             <td width="25%" align="center">
-              <video class="teaser" playsinline autoplay muted loop>
+              <video class="teaser" playsinline muted loop preload="none" poster="publications/place-ral/video/poster.jpg">
               <source src='publications/place-ral/video/teaser.mp4' type='video/mp4'>
             </video>
             </td>
             <td valign="center" width="70%">
-              <div id="summary">
+              <div class="summary">
                 <papertitle>Learning to Place Unseen Objects Stably Using a Large-Scale Simulation</papertitle>
                 <div style="height:5px;font-size:1px;">&nbsp;</div>
-                <u>Sangjun Noh*</u>, Raeyoung Kang*, Taewon Kim*, Seunghyeok Back, Seongho Bak, and Kyoobin Lee
+                <b><u>Sangjun Noh*</u></b>, Raeyoung Kang*, Taewon Kim*, Seunghyeok Back, Seongho Bak, and Kyoobin Lee
                 <div style="height:5px;font-size:1px;">&nbsp;</div>
                 <font color=#696969><em>IEEE Robotics and Automation Letters (RA-L)</em> — Gold Prize, 29th Samsung Humantech Paper Award</font>
                 <div style="height:5px;font-size:1px;">&nbsp;</div>
@@ -374,19 +465,19 @@
                 <a href="https://github.com/gist-ailab/uop-net" target="_blank">code</a>
                 <div style="height:15px;font-size:1px;">&nbsp;</div>
               </div>
-              <div id="detail">[Sim2Real] Unseen object placement + stable placement.</div>
+              <div class="detail">[Sim2Real] Unseen object placement + stable placement.</div>
             </td>
           </tr>
 
           <!-- 8) IROS 2024 PolyFit -->
           <tr>
             <td width="25%" align="center">
-              <video class="teaser" playsinline autoplay muted loop>
+              <video class="teaser" playsinline muted loop preload="none" poster="publications/polyfit-iros24/video/poster.jpg">
               <source src='publications/polyfit-iros24/video/teaser.mp4' type='video/mp4'>
             </video>
             </td>
             <td valign="center" width="70%">
-              <div id="summary">
+              <div class="summary">
                 <papertitle>PolyFit: A Peg-in-hole Assembly Framework for Unseen Polygon Shapes via Sim-to-real Adaptation</papertitle>
                 <div style="height:5px;font-size:1px;">&nbsp;</div>
                 Geonhyup Lee*, Joosoon Lee*, <u>Sangjun Noh</u>, Minhwan Ko, Kangmin Kim, and Kyoobin Lee
@@ -397,19 +488,19 @@
                 <a href="https://sites.google.com/view/polyfit-peginhole" target="_blank">website</a> /
                 <div style="height:15px;font-size:1px;">&nbsp;</div>
               </div>
-              <div id="detail">[Sim2Real] Unseen object peg-in-hole.</div>
+              <div class="detail">[Sim2Real] Unseen object peg-in-hole.</div>
             </td>
           </tr>
 
           <!-- 9) ICRA 2022 Amodal -->
           <tr>
             <td width="25%" align="center">
-              <video class="teaser" playsinline autoplay muted loop>
+              <video class="teaser" playsinline muted loop preload="none" poster="publications/amodal-icra22/video/poster.jpg">
               <source src='publications/amodal-icra22/video/teaser.mp4' type='video/mp4'>
             </video>
             </td>
             <td valign="center" width="70%">
-              <div id="summary">
+              <div class="summary">
                 <papertitle>Unseen Object Amodal Instance Segmentation via Hierarchical Occlusion Modeling</papertitle>
                 <div style="height:5px;font-size:1px;">&nbsp;</div>
                 Seunghyeok Back, Joosoon Lee, Taewon Kim, <u>Sangjun Noh</u>, Raeyoung Kang, Seongho Bak, and Kyoobin Lee
@@ -421,10 +512,77 @@
                 <a href="https://github.com/gist-ailab/uoais" target="_blank">code</a> 
                 <div style="height:15px;font-size:1px;">&nbsp;</div>
               </div>
-              <div id="detail">[Sim2Real] Unseen object amodal instance segmentation.</div>
+              <div class="detail">[Sim2Real] Unseen object amodal instance segmentation.</div>
             </td>
           </tr>
 
+        </table>
+
+        <div style="height:20px;font-size:1px;">&nbsp;</div>
+        <hr>
+
+        <table width="100%" align="center" border="0" cellspacing="0" cellpadding="0">
+          <tr><td width="100%" valign="middle"><h1>Awards &amp; Honors</h1></td></tr>
+        </table>
+        <table style="width:100%;margin-right:auto;margin-left:auto;" cellspacing="6">
+          <colgroup>
+            <col span="1" style="width: 15%;">
+            <col span="1" style="width: 85%;">
+          </colgroup>
+          <tbody>
+            <tr>
+              <td valign="top"><datetime>[2025]&nbsp;</datetime></td>
+              <td><b>Outstanding Paper Award</b>, ICROS-KROS 2025</td>
+            </tr>
+            <tr>
+              <td valign="top"><datetime>[2023]&nbsp;</datetime></td>
+              <td><b>Gold Prize (Top 0.7%)</b>, 29th Samsung Humantech Paper Award, Samsung Electronics</td>
+            </tr>
+            <tr>
+              <td valign="top"><datetime>[2022]&nbsp;</datetime></td>
+              <td><b>Outstanding Paper Award</b> (Best Paper in Mechanical Engineering), ICROS-KROS 2022</td>
+            </tr>
+            <tr>
+              <td valign="top"><datetime>[2022]&nbsp;</datetime></td>
+              <td><b>Best Robot Vision Paper Award</b>, Asian Federation of Computer Vision (AFCV), KROC 2022</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div style="height:20px;font-size:1px;">&nbsp;</div>
+        <hr>
+
+        <table width="100%" align="center" border="0" cellspacing="0" cellpadding="0">
+          <tr><td width="100%" valign="middle"><h1>Teaching</h1></td></tr>
+        </table>
+        <table style="width:100%;margin-right:auto;margin-left:auto;" cellspacing="6">
+          <colgroup>
+            <col span="1" style="width: 15%;">
+            <col span="1" style="width: 85%;">
+          </colgroup>
+          <tbody>
+            <tr>
+              <td valign="top"><datetime>[Jul '25]&nbsp;</datetime></td>
+              <td><b>Teaching Assistant</b>, AI &amp; Robotics Summer School 2025, Korea Robotics Society (GIST)
+                <div style="height:3px;font-size:1px;">&nbsp;</div>
+                <font color=#696969>Hands-on deep learning (classification, detection, segmentation, generation, foundation models) &middot; NVIDIA Isaac Sim for robotic grasping</font>
+              </td>
+            </tr>
+            <tr>
+              <td valign="top"><datetime>[Jul '24]&nbsp;</datetime></td>
+              <td><b>Teaching Assistant</b>, AI &amp; Robotics Summer School 2024, Korea Robotics Society (GIST)
+                <div style="height:3px;font-size:1px;">&nbsp;</div>
+                <font color=#696969>Intro to Robotics AI (VLA) &middot; NVIDIA Isaac Sim for robotic grasping</font>
+              </td>
+            </tr>
+            <tr>
+              <td valign="top"><datetime>[Jul '23]&nbsp;</datetime></td>
+              <td><b>Teaching Assistant</b>, AI &amp; Robotics Summer School 2023, Korea Robotics Society (GIST)
+                <div style="height:3px;font-size:1px;">&nbsp;</div>
+                <font color=#696969>Intro to Robotics AI (Sim2Real) &middot; NVIDIA Isaac Sim for robotic grasping</font>
+              </td>
+            </tr>
+          </tbody>
         </table>
 
         <div style="height:20px;font-size:1px;">&nbsp;</div>
@@ -441,6 +599,25 @@
       </td>
     </tr>
   </tbody></table>
+
+<script>
+  // Teasers are preload="none"; start them only once they scroll into view so
+  // the page does not pull ~170MB of video up front.
+  document.addEventListener('DOMContentLoaded', function() {
+    var vids = document.querySelectorAll('video.teaser');
+    if (!('IntersectionObserver' in window)) {
+      Array.prototype.forEach.call(vids, function(v) { v.play().catch(function(){}); });
+      return;
+    }
+    var io = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) {
+        if (e.isIntersecting) { e.target.play().catch(function(){}); }
+        else { e.target.pause(); }
+      });
+    }, { rootMargin: '200px 0px' });
+    Array.prototype.forEach.call(vids, function(v) { io.observe(v); });
+  });
+</script>
 
 </body>
 </html>
