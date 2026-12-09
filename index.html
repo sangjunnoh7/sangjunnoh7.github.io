@@ -323,7 +323,9 @@
           <!-- CATCH -->
           <tr>
             <td width="25%" align="center">
-              <img class="teaser" style="object-fit:contain;background:#fff;" src="publications/catch/teaser.jpg" alt="CATCH teaser" loading="lazy">
+              <video class="teaser" style="object-fit:contain;background:#fff;" data-plays="3" playsinline muted preload="none" poster="publications/catch/video/poster.jpg" aria-label="CATCH teaser video">
+              <source src='publications/catch/video/teaser.mp4' type='video/mp4'>
+            </video>
             </td>
             <td valign="center" width="70%">
               <div class="summary">
@@ -343,7 +345,9 @@
           <!-- DemoFlow -->
           <tr>
             <td width="25%" align="center">
-              <img class="teaser" style="object-fit:contain;background:#fff;" src="publications/demoflow/teaser.jpg" alt="DemoFlow teaser" loading="lazy">
+              <video class="teaser" style="object-fit:contain;background:#fff;" data-plays="3" playsinline muted preload="none" poster="publications/demoflow/video/poster.jpg" aria-label="DemoFlow teaser video">
+              <source src='publications/demoflow/video/teaser.mp4' type='video/mp4'>
+            </video>
             </td>
             <td valign="center" width="70%">
               <div class="summary">
@@ -667,11 +671,31 @@
     }
     var io = new IntersectionObserver(function(entries) {
       entries.forEach(function(e) {
-        if (e.isIntersecting) { e.target.play().catch(function(){}); }
+        if (e.isIntersecting) { if (!e.target.dataset.done) e.target.play().catch(function(){}); }
         else { e.target.pause(); }
       });
     }, { rootMargin: '200px 0px' });
     Array.prototype.forEach.call(vids, function(v) { io.observe(v); });
+  });
+
+  // Teasers with data-plays="N" (no loop attribute) play N times in total,
+  // then stay paused on their last frame.
+  document.addEventListener('DOMContentLoaded', function() {
+    var vids = document.querySelectorAll('video[data-plays]');
+    Array.prototype.forEach.call(vids, function(v) {
+      var total = parseInt(v.dataset.plays, 10) || 1;
+      var played = 0;
+      v.addEventListener('ended', function() {
+        played += 1;
+        if (played < total) {
+          v.currentTime = 0;
+          v.play().catch(function(){});
+        } else {
+          v.dataset.done = '1';
+          v.pause();
+        }
+      });
+    });
   });
 </script>
 
